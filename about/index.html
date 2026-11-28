@@ -11,39 +11,39 @@ permalink: /about/
 <section class="section section--first bio" data-reveal>
   <div class="prose prose--justified bio__prose">
     <p>
-      I'm a data scientist trained in
-      <strong>computer science</strong> (B.Sc., Amirkabir University of
-      Technology) and <strong>industrial and systems engineering</strong>
-      (M.Sc., KAIST Graduate School of Data Science, Human Factors and
-      Ergonomics Lab).
+      I'm a data scientist who starts with the question before the model:
+      what problem are we solving, for whom, and how will we know it
+      worked? I studied <strong>computer science</strong> at Amirkabir
+      University of Technology and <strong>industrial and systems
+      engineering</strong> at KAIST's Graduate School of Data Science, in
+      the Human Factors and Ergonomics Lab.
     </p>
     <p>
-      My work moves between research, engineering and product:
-      benchmarking computer-vision pipelines against ground-truth motion
-      capture, building the data infrastructure that turns raw sensor
-      recordings into something a clinician or researcher can act on, and
-      shipping the result as a tool the intended user can actually
-      operate. For my thesis app, ErgoYar, that meant scoping the problem,
-      running the experiment that chose its pose model, and testing it
-      with first-time users.
+      At <strong>3R Innovation</strong> I'm a data scientist and, since
+      July 2026, deputy team lead. I work on
+      <strong>DrSimon Engine</strong> and <strong>PDSS</strong>, a
+      digital-phenotyping study of child and adolescent mental health run
+      with a university hospital. I turn eye-tracking, keyboard, stylus
+      and voice recordings into models that clinicians and our product
+      can use, and I check the data before I trust a result. An audit of
+      a partner's voice features once showed that background noise was
+      being counted as the child's speech. I also mentor two researchers
+      and help our project manager scope and write up product decisions.
     </p>
     <p>
-      I'm currently a data scientist and deputy team lead at
-      <strong>3R Innovation</strong>, working on
-      <strong>DrSimon Engine</strong> and <strong>PDSS</strong>, the
-      digital-phenotyping pipeline for child and adolescent mental
-      health. Alongside the technical work, I've started
-      taking on product-side tasks from our project manager: scoping,
-      writing up decisions, and thinking about who the work is
-      actually for. The questions adjacent to building (what to build,
-      for whom, why now) interest me, and I'd like to grow in that
-      direction without leaving the technical work behind.
+      My product side grew out of my thesis. For <strong>ErgoYar</strong>,
+      a phone app that lets small companies without an ergonomics expert
+      score posture risk from a video, I scoped the problem, designed the
+      experiment that chose its pose model, built the app, and tested it
+      with first-time users. That loop, from a question to evidence to
+      something people use, is the part of the work I enjoy most, and I
+      want to keep doing both the technical and the product side.
     </p>
     <p>
-      Before research, I shipped backend systems for Iran's national
-      digital cheque infrastructure. I care about clean abstractions,
-      evidence over opinion, and tools that respect the people using
-      them.
+      Before graduate school I built payment workflows at Iranzamin Bank
+      for Pichak, Iran's national digital cheque system. It taught me to
+      turn business and compliance rules into software that thousands of
+      people rely on.
     </p>
     <p>
       Curiosity helps me begin difficult problems; persistence helps me
@@ -53,8 +53,8 @@ permalink: /about/
     </p>
     <p>
       I'm always happy to connect with people working in data science,
-      behavioral AI, digital health, human-centered technology, or
-      technical program leadership.
+      product, behavioral AI, digital health, or human-centered
+      technology.
     </p>
   </div>
 
@@ -86,60 +86,112 @@ permalink: /about/
         DrSimon Engine &amp; Pediatric Digital Sensor Study (PDSS)
       </h3>
       <p class="entry__lede">
-        Building a multimodal system that turns raw sensor recordings into features and models clinicians and researchers can use, and that describes user behaviour as a sequence of events and detects anomalies.
+        Promoted from data scientist to deputy team lead after seven months
+        (July 2026). DrSimon Engine is a behavioural-sensing platform; PDSS is
+        a pediatric digital-phenotyping study run with a university hospital.
+        I turn raw sensor recordings into features, models and findings that
+        clinicians, researchers and our product can use.
       </p>
+      <p class="entry__group">ADHD prediction and third-party evaluation</p>
       <ul class="entry__list">
         <li>
-          Designed and built the per-(child × task) feature pipeline for 103 children: four sensor modalities (eye-tracking, keyboard, stylus, voice), ~30 tasks per child, 14,500+ raw files, ~1,500
-          features per row.
+          Passed a funding-linked third-party evaluation: 78.7% mean accuracy against a 65% target, and <em>r</em> = 0.60 for hyperactivity against a 0.50 target.
         </li>
         <li>
-          Chose session-level windowing over fixed 15s / 60s windows
-          after a quality-check pass showed the latter would drop
-          roughly half the tasks; this preserved 100% task coverage
-          across modalities.
+          Raised an early screening model from near random (AUC 0.53) to 0.60 by diagnosing class imbalance as the cause and applying class weighting and new feature sets.
         </li>
         <li>
-          Diagnosed and patched three blocking bugs in a partner
-          lab's feature extractor without modifying their code, using
-          in-memory wrappers, which kept their version control intact
-          and made every patch explicit.
+          Showed the accuracy target was reachable with per-task models (Flanker task: accuracy 0.69, AUC 0.73), which gave the go-ahead for the evaluation.
         </li>
         <li>
-          Implemented and evaluated a personalized typing-signature model
-          that identifies who is typing in online exams: developed on about
-          1.7M keystrokes from roughly 790 students and tested on 78
-          held-out students (20% equal error rate). Engineering deployed it
-          in the AI proctoring product.
+          Built and validated classification and regression models on 103 children and 342 features, comparing 9 models with nested cross-validation and selecting by F2 so that missed cases count more than false alarms: ROC AUC 0.72 (F2 0.66) for inattention and 0.76 (F2 0.65) for hyperactivity; hyperactivity severity regression reached Pearson <em>r</em> = 0.54.
         </li>
         <li>
-          Built personal typing baselines that flag unusual sessions, such
-          as a different person typing, with robust z-scores and a 4-state
-          hidden Markov model on 519,031 keystrokes from 785 students; a
-          personal baseline beat a population model after about two
-          questions.
+          Modelled inattention and hyperactivity separately instead of as one ADHD outcome (hyperactivity AUC 0.755 and F2 0.647, against 0.720 and 0.516 combined); presented as a poster at BICOMH 2026 in Singapore.
         </li>
         <li>
-          Predicted clinician-rated ADHD hyperactivity (ROC AUC 0.76, F2 0.65) and inattention (ROC AUC 0.72, F2 0.66) from five attention tasks, comparing 9 models with nested cross-validation and selecting by F2 rather than accuracy; hyperactivity severity regression reached Pearson <em>r</em> = 0.54.
+          Built the submission package (test script, saved models, manifest) so the evaluator could reproduce every result.
+        </li>
+      </ul>
+      <p class="entry__group">Data pipeline and data quality</p>
+      <ul class="entry__list">
+        <li>
+          Designed and built the per-(child × task) feature pipeline for 103 children: four sensor modalities (eye-tracking, keyboard, stylus, voice), ~30 tasks per child, 14,500+ raw files, ~1,500 features per row.
         </li>
         <li>
-          Passed a funding-linked third-party evaluation of the ADHD model
-          (78.7% accuracy against a 65% target), after diagnosing class
-          imbalance as the reason an early model was near random.
+          Chose session-level windowing over fixed 15s / 60s windows after a quality-check pass showed the latter would drop roughly half the tasks; this preserved 100% task coverage across modalities.
         </li>
         <li>
-          Audited a partner lab's voice features against the raw
-          recordings, found that background noise and the examiner's voice
-          were counted as the child's speech, and rebuilt the pipeline with
-          voice activity detection and speaker embeddings.
+          Diagnosed and patched three blocking bugs in a partner lab's feature extractor without modifying their code, using in-memory wrappers, which kept their version control intact and made every patch explicit.
         </li>
         <li>
-          Analysed, in 102 children across three tasks, which of 51 stylus measures reflect the child rather than the task, using mixed-effects models, ICC and variance decomposition; manuscript in final revision.
+          Triggered the removal of an unusable task (dual n-back) from all later analyses by showing that many children could not respond to it and that it gave no group differences.
         </li>
         <li>
-          Deputy team lead since July 2026: mentor two researchers,
-          coordinate three projects, and work alongside our project manager
-          on product-side tasks (scoping, sizing and writing up decisions).
+          Flagged a missing fast-response filter (under 100 ms), which was added to data cleaning, and showed it changed accuracy by less than 0.3%, so earlier results stood.
+        </li>
+        <li>
+          Found that response-time variability separated groups on every task while mean response time did not (ANOVA, 4 groups, 5 tasks), and that 1 − accuracy and true omission errors measure different things (Cohen's <em>d</em> 0.9 to 4.2).
+        </li>
+      </ul>
+      <p class="entry__group">Pen pressure and hyperactivity (lead analyst)</p>
+      <ul class="entry__list">
+        <li>
+          Identified pen pressure as the only stylus measure that holds across tasks (102 children, 3 tasks, 13,131 strokes, 51 measures), the central finding of a manuscript in final revision at <em>JMIR Pediatrics and Parenting</em>.
+        </li>
+        <li>
+          Used linear mixed-effects models adjusted for age and sex, with Benjamini-Hochberg FDR correction, ICC and variance decomposition: median pen pressure rose with symptoms across tasks (β = 0.29 per SD, <em>q</em> = 0.011, ICC 0.67).
+        </li>
+        <li>
+          Automated 35 data-quality checks and a script that re-verifies all 343 reported numbers against the analysis output.
+        </li>
+      </ul>
+      <p class="entry__group">Multimodal digital phenotyping and quality of life</p>
+      <ul class="entry__list">
+        <li>
+          Designed the feature-stability method the team adopted (Elastic Net, 5-fold cross-validation, 500 bootstrap resamples) for 364 eye-tracking, touch, voice and keyboard indicators.
+        </li>
+        <li>
+          Showed that everyday tasks agree with each other more than with lab attention tasks (cross-task ICC 0.66 against 0.31 to 0.43), which became the study's main argument.
+        </li>
+        <li>
+          Reported honestly that no modality predicted quality of life out of sample (cross-validated R² ≤ 0), so the paper claims associations only; response-time variability was the only attention measure linked to quality of life (<em>r</em> = −0.31, adjusted for age and sex).
+        </li>
+      </ul>
+      <p class="entry__group">Voice analysis</p>
+      <ul class="entry__list">
+        <li>
+          Audited a partner lab's voice features against the raw recordings and found that background noise and the examiner's voice were counted as the child's speech.
+        </li>
+        <li>
+          Rebuilt the pipeline with Silero voice activity detection, validated by listening to 30 random recordings, and separated child from examiner with ECAPA speaker embeddings after testing MFCC, WavLM and microphone-distance cues.
+        </li>
+      </ul>
+      <p class="entry__group">Typing behaviour</p>
+      <ul class="entry__list">
+        <li>
+          Implemented and evaluated a personalized typing-signature model that identifies who is typing in online exams: developed on about 1.7M keystrokes from roughly 790 students and tested on 78 held-out students (20% equal error rate). Engineering deployed it in the AI proctoring product.
+        </li>
+        <li>
+          Built personal typing baselines that flag unusual sessions, such as a different person typing, with robust z-scores and a 4-state hidden Markov model on 519,031 keystrokes from 785 students; a personal baseline beat a population model after about two questions, and the first third of a student's answers gave a baseline close to the full one, which solves cold start for new users.
+        </li>
+        <li>
+          Built and redesigned a live web demo that identifies a typist from keystrokes for partner meetings; accuracy levels off after 60 to 90 keys.
+        </li>
+      </ul>
+      <p class="entry__group">Leadership and platform</p>
+      <ul class="entry__list">
+        <li>
+          Mentor two researchers and coordinate three projects with a weekly rhythm: short updates on Monday and Wednesday and a one-hour review on Friday.
+        </li>
+        <li>
+          Present analyses regularly to leadership and an external child psychiatrist, including one review given in Korean.
+        </li>
+        <li>
+          Proposed a six-layer platform architecture organized around sellable services, with SDK and API boundaries; leadership adopted the service and licensing layer.
+        </li>
+        <li>
+          Work alongside our project manager on product-side tasks (scoping, sizing and writing up decisions), and evaluated an LLM agent builder against a pediatrician use case, reporting its limits.
         </li>
       </ul>
     </div>
@@ -159,7 +211,7 @@ permalink: /about/
           <strong>Pichak</strong>, Iran's national digital cheque
           system used by thousands, in C# (.NET Core) with SQL Server and REST APIs,
           translating business and compliance rules into executable
-          decision logic.
+          decision logic in an Agile (Scrum) team.
         </li>
         <li>
           Built web frontends (JavaScript, jQuery, CSS) and Flutter mobile
@@ -472,6 +524,16 @@ permalink: /about/
     <h2 class="section__title">Recognition</h2>
   </header>
   <ul class="awards">
+    <li class="award">
+      <p class="award__year">2026</p>
+      <div>
+        <h3 class="award__title">Team Leader Capability Training</h3>
+        <p class="award__org">Korea Productivity Center (KPC)</p>
+        <p class="award__note">
+          18-hour leadership course taken after promotion to deputy team lead.
+        </p>
+      </div>
+    </li>
     <li class="award">
       <p class="award__year">2022</p>
       <div>
