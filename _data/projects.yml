@@ -20,13 +20,15 @@
   fit: contain
   alt: "Detection and explanation pipeline for money-laundering alerts"
   desc: >-
-    Showed that a fixed-size memory per account is a possible alternative
-    to a full transaction graph: on the TransXion benchmark (3M
-    transactions), XGBoost test average precision rose from 0.237 to
-    0.364, close to graph neural networks (approximate comparison). An
-    explanation layer (RAG, an LLM explainer and automated checks)
-    describes each alert for an analyst.
-  tags: [Anomaly Detection, XGBoost, RAG, LLM]
+    Published detectors build a transaction graph that grows with every
+    payment; I tested a cheaper idea, a fixed-size memory per account.
+    On the TransXion benchmark (3M transactions), XGBoost test average
+    precision rose from 0.237 to 0.364, close to graph neural networks
+    (approximate comparison), with memory that does not grow with an
+    account's history. Also found and documented a label shortcut in the
+    benchmark. An explanation layer (RAG, an LLM explainer and automated
+    checks) describes each alert for an analyst.
+  tags: [Anomaly Detection, Efficient ML, XGBoost, RAG, LLM]
   featured: true
   links:
     - { label: "GitHub", url: "https://github.com/mahsa-agz/memory-efficient-aml-detection" }
@@ -37,13 +39,15 @@
   fit: contain
   alt: "ErgoYar app screens: overview, body-part scores with suggestions, and joint-angle details"
   desc: >-
-    Benchmarked monocular 3D pose estimation (MediaPipe, MMPose) against
-    optical motion capture across three camera views and nine tasks with
-    different levels of occlusion; MediaPipe reached ICC 0.87 (REBA) and
-    0.92 (RULA). Built the result into ErgoYar, a mobile app that scores
-    ergonomic risk from video and recommends posture adjustments (mean
-    SUS 80.5 with first-time users).
-  tags: [Computer Vision, Pose Estimation, Flutter, FastAPI, HCI]
+    A phone app that lets small companies without an ergonomics expert
+    score posture risk from a video. Scoped the problem from research,
+    then ran a 20-person motion-capture experiment to choose the pose
+    model under real-world camera views and occlusion (MediaPipe: ICC
+    0.87 REBA, 0.92 RULA). Built the app with posture-correction
+    suggestions; first-time users rated its usability 80.5/100
+    (benchmark 68), and their feedback became a prioritized list of
+    design changes.
+  tags: [Product Discovery, Usability Testing, Computer Vision, Pose Estimation, Flutter, FastAPI]
   featured: true
   links:
     - { label: "Paper", url: "https://doi.org/10.1016/j.ergon.2026.104061" }

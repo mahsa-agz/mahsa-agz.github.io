@@ -13,14 +13,19 @@ permalink: /about/
     <p>
       I'm a data scientist trained in
       <strong>computer science</strong> (B.Sc., Amirkabir University of
-      Technology) and <strong>data science</strong> (M.Sc., KAIST, Human Factors and Ergonomics Lab).
+      Technology) and <strong>industrial and systems engineering</strong>
+      (M.Sc., KAIST Graduate School of Data Science, Human Factors and
+      Ergonomics Lab).
     </p>
     <p>
-      My work moves between research and engineering: benchmarking computer-vision pipelines against ground-truth motion capture,
-      building the data infrastructure that turns raw sensor recordings
-      into something a clinician or researcher can act on, and
+      My work moves between research, engineering and product:
+      benchmarking computer-vision pipelines against ground-truth motion
+      capture, building the data infrastructure that turns raw sensor
+      recordings into something a clinician or researcher can act on, and
       shipping the result as a tool the intended user can actually
-      operate.
+      operate. For my thesis app, ErgoYar, that meant scoping the problem,
+      running the experiment that chose its pose model, and testing it
+      with first-time users.
     </p>
     <p>
       I'm currently a data scientist and deputy team lead at
@@ -74,7 +79,7 @@ permalink: /about/
     <div class="entry__meta">
       <p class="entry__role">Data Scientist · Deputy Team Lead</p>
       <p class="entry__where">3R Innovation · Daejeon</p>
-      <p class="entry__when">2025 – present</p>
+      <p class="entry__when">Dec 2025 – present</p>
     </div>
     <div class="entry__body">
       <h3 class="entry__title">
@@ -101,20 +106,40 @@ permalink: /about/
           and made every patch explicit.
         </li>
         <li>
-          Built a personal typing-rhythm baseline for each child to flag
-          unusual sessions, such as a different user or a change in the
-          child's state: a per-user generative model over 1.7M keystrokes
-          from 787 children, scored as a log-likelihood ratio against a
-          population model.
+          Implemented and evaluated a personalized typing-signature model
+          that identifies who is typing in online exams: developed on about
+          1.7M keystrokes from roughly 790 students and tested on 78
+          held-out students (20% equal error rate). Engineering deployed it
+          in the AI proctoring product.
+        </li>
+        <li>
+          Built personal typing baselines that flag unusual sessions, such
+          as a different person typing, with robust z-scores and a 4-state
+          hidden Markov model on 519,031 keystrokes from 785 students; a
+          personal baseline beat a population model after about two
+          questions.
         </li>
         <li>
           Predicted clinician-rated ADHD hyperactivity (ROC AUC 0.76, F2 0.65) and inattention (ROC AUC 0.72, F2 0.66) from five attention tasks, comparing 9 models with nested cross-validation and selecting by F2 rather than accuracy; hyperactivity severity regression reached Pearson <em>r</em> = 0.54.
         </li>
         <li>
-          Analysed, in 103 children across three tasks, which of 51 stylus measures reflect the child rather than the task, using mixed-effects models, ICC and variance decomposition; manuscript in preparation.
+          Passed a funding-linked third-party evaluation of the ADHD model
+          (78.7% accuracy against a 65% target), after diagnosing class
+          imbalance as the reason an early model was near random.
         </li>
         <li>
-          Mentor team members and review analyses; working alongside our project manager on product-side tasks (scoping, sizing and writing up decisions).
+          Audited a partner lab's voice features against the raw
+          recordings, found that background noise and the examiner's voice
+          were counted as the child's speech, and rebuilt the pipeline with
+          voice activity detection and speaker embeddings.
+        </li>
+        <li>
+          Analysed, in 102 children across three tasks, which of 51 stylus measures reflect the child rather than the task, using mixed-effects models, ICC and variance decomposition; manuscript in final revision.
+        </li>
+        <li>
+          Deputy team lead since July 2026: mentor two researchers,
+          coordinate three projects, and work alongside our project manager
+          on product-side tasks (scoping, sizing and writing up decisions).
         </li>
       </ul>
     </div>
@@ -122,9 +147,9 @@ permalink: /about/
 
   <article class="entry">
     <div class="entry__meta">
-      <p class="entry__role">Junior Full-stack Developer, Payments</p>
+      <p class="entry__role">Full-stack Developer (Intern, then Junior), Payments</p>
       <p class="entry__where">Iranzamin Bank · Tehran</p>
-      <p class="entry__when">Jan 2021 – Jul 2022</p>
+      <p class="entry__when">Apr 2021 – Aug 2022</p>
     </div>
     <div class="entry__body">
       <h3 class="entry__title">Core banking &amp; national infrastructure</h3>
@@ -132,7 +157,7 @@ permalink: /about/
         <li>
           Built backend systems for core banking, including
           <strong>Pichak</strong>, Iran's national digital cheque
-          system, in C# (.NET Core) with SQL Server and REST APIs,
+          system used by thousands, in C# (.NET Core) with SQL Server and REST APIs,
           translating business and compliance rules into executable
           decision logic.
         </li>
@@ -171,7 +196,9 @@ permalink: /about/
       <p class="entry__lede">
         When is an off-the-shelf pose model accurate enough to score
         ergonomic risk, and when does kinematic error change the
-        decision?
+        decision? I designed this experiment to choose the pose model for
+        ErgoYar under real-world conditions: different camera views and
+        occlusion.
       </p>
       <ul class="entry__list">
         <li>
@@ -189,7 +216,7 @@ permalink: /about/
           MediaPipe was more accurate than MMPose overall, with
           intraclass correlations of 0.87 (REBA) and 0.92 (RULA)
           against the reference; occlusion produced the largest joint
-          errors.
+          errors. MediaPipe became ErgoYar's pose model.
         </li>
         <li>
           Authors: Aghazadeh &amp; Xiong. Published in
@@ -216,6 +243,12 @@ permalink: /about/
       </p>
       <ul class="entry__list">
         <li>
+          Scoped the problem from ergonomics research and existing tools:
+          small companies need posture risk assessments but rarely have an
+          ergonomics expert, and existing apps give a score without
+          explaining it.
+        </li>
+        <li>
           Built a Flutter front-end and FastAPI / Supabase backend
           that turn a smartphone video into per-frame REBA / RULA
           scoring with an annotated pose overlay.
@@ -237,6 +270,12 @@ permalink: /about/
           All ten participants completed the seven-task protocol
           without facilitator intervention.
         </li>
+        <li>
+          Turned task ratings, observations and participant feedback into
+          seven usability issues and a prioritized list of design changes
+          (save confirmation, navigation, result readability, first-use
+          guidance).
+        </li>
       </ul>
     </div>
   </article>
@@ -252,10 +291,11 @@ permalink: /about/
       <p class="education__when">2023 – 2025</p>
       <div>
         <h3 class="education__title">
-          M.Sc., Data Science · <em>KAIST</em>
+          M.Sc., Industrial and Systems Engineering · <em>KAIST</em>
         </h3>
         <p class="education__where">
-          Human Factors and Ergonomics Laboratory · Daejeon, South Korea
+          Graduate School of Data Science · Human Factors and Ergonomics
+          Laboratory · GPA 93.7/100 · Daejeon, South Korea
         </p>
       </div>
     </li>
@@ -294,7 +334,6 @@ permalink: /about/
       <dt>ML &amp; data</dt>
       <dd>
         <span class="chip">PyTorch</span>
-        <span class="chip">TensorFlow</span>
         <span class="chip">scikit-learn</span>
         <span class="chip">pandas</span>
         <span class="chip">NumPy</span>
@@ -324,6 +363,9 @@ permalink: /about/
         <span class="chip chip--soft">RAG &amp; LLM evaluation</span>
         <span class="chip chip--soft">Data analysis</span>
         <span class="chip chip--soft">HCI</span>
+        <span class="chip chip--soft">Problem scoping</span>
+        <span class="chip chip--soft">Usability testing</span>
+        <span class="chip chip--soft">Feature prioritization</span>
         <span class="chip chip--soft">Software design</span>
       </dd>
     </div>

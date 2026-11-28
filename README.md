@@ -113,6 +113,6 @@ Photos in the hero portrait and Beyond-work galleries carry `data-protect`. This
 
 ## Notes
 
-- CV PDF lives at `mahsa_resume.pdf` (linked from the hero ,  generate from `mahsa_resume.tex`).
+- No CV download on the site; tailored CVs are sent per application.
 - Default social preview image is `assets/og-default.png` (1200×630).
 - The `notion/` and `inspo/` folders are excluded from the Jekyll build (see `_config.yml`).
