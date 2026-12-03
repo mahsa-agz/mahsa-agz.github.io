@@ -119,9 +119,6 @@ permalink: /about/
           Designed and built the per-(child × task) feature pipeline for 103 children: four sensor modalities (eye-tracking, keyboard, stylus, voice), ~30 tasks per child, 14,500+ raw files, ~1,500 features per row.
         </li>
         <li>
-          Chose session-level windowing over fixed 15s / 60s windows after a quality-check pass showed the latter would drop roughly half the tasks; this preserved 100% task coverage across modalities.
-        </li>
-        <li>
           Diagnosed and patched three blocking bugs in a partner lab's feature extractor without modifying their code, using in-memory wrappers, which kept their version control intact and made every patch explicit.
         </li>
         <li>
@@ -170,10 +167,10 @@ permalink: /about/
       <p class="entry__group">Typing behaviour</p>
       <ul class="entry__list">
         <li>
-          Implemented and evaluated a personalized typing-signature model that identifies who is typing in online exams: developed on about 1.7M keystrokes from roughly 790 students and tested on 78 held-out students (20% equal error rate). Engineering deployed it in the AI proctoring product.
+          Developed a personalized probabilistic typing signature (an autoregressive model on log-scale keystroke intervals) that identifies who is typing in online exams, and validated it with an ISO/IEC 19795-1 impostor protocol: 98 genuine against 14,406 impostor trials, a 17.1% equal error rate on 58 held-out children (20.3% during development), and the right child ranked first 27 times more often than chance. A label-shuffle test fell to 50%, so the result comes from identity. Engineering deployed the typing model in the AI proctoring product.
         </li>
         <li>
-          Built personal typing baselines that flag unusual sessions, such as a different person typing, with robust z-scores and a 4-state hidden Markov model on 519,031 keystrokes from 785 students; a personal baseline beat a population model after about two questions, and the first third of a student's answers gave a baseline close to the full one, which solves cold start for new users.
+          Built personal typing baselines that flag unusual sessions, such as a different person typing, with robust z-scores and a 4-state hidden Markov model on 519,031 keystrokes from 785 students (the Korean answer stage); a personal baseline beat a population model after about two questions, and the first third of a student's answers gave a baseline close to the full one, which solves cold start for new users.
         </li>
         <li>
           Built and redesigned a live web demo that identifies a typist from keystrokes for partner meetings; accuracy levels off after 60 to 90 keys.

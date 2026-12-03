@@ -30,6 +30,11 @@ defaults:
       type: pages
     values:
       layout: default
+  # Private study pages: keep them out of sitemap.xml (pages also carry a noindex meta tag).
+  - scope:
+      path: "n"
+    values:
+      sitemap: false
 
 markdown: kramdown
 kramdown:
